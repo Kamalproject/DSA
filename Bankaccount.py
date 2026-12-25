@@ -6,6 +6,21 @@ class BankAccount():
         print(f"Congratulation {self.name} your account has created Successfully with balance {self.balance}")
     def Deposit(self):
         print("-------------Deposit Section-----------")
-        amount=int(input("Enter your Money: "))
+        amount=int(input("Enter your amount: "))
         self.balance+=amount
         print(f"You deposited {amount} now your value has been updated \n your current balance is {self.balance}")
+    def Withdrawl(self):
+        print("--------------Withdrawl Section-----------")
+        amount=int(input("Enter your Amount: "))
+        if(amount>self.balance):
+            print("Aukat mai raheke search kar")
+            return
+        else:
+            self.balance-=amount
+            print(f'You withdraw the amount {amount} and updated balance is {self.balance}')
+            
+    def Display(self):
+        print(f"Your balance is {self.balance}")
+
+
+
