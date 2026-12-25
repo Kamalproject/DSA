@@ -3,9 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank Account</title>
+    <title>BankAccount Demo</title>
 </head>
 <body>
-    
+    <main class="app">
+        <header class="hero">
+            <div>
+            <p class="eyebrow">Python → HTML Demo</p>
+            <h1>🏦 Bank Account</h1>
+            <p class="sub">Create an account, deposit, withdraw and check your balance — the same logic as your Python program, running in the browser.</p>
+            </div>
+            <button type="button" class="ghost" id="resetBtn" hidden>Reset demo</button>
+        </header>
+
+        <section class="grid">
+            <!-- LEFT: Bank -->
+            <div class="card bank-card">
+
+            <!-- Step 1: Account creation -->
+            <div id="createPanel">
+                <h2><span class="step">1</span> Account Creation</h2>
+                <p class="hint muted">Open your new account. Minimum opening deposit is ₹1,000.</p>
+
+                <form id="createForm" novalidate>
+                <label for="nameInput">Your name</label>
+                <input id="nameInput" type="text" placeholder="e.g. Rohan" autocomplete="name" />
+
+                <label for="depositInput">How much amount do you want to deposit? (₹)</label>
+                <input id="depositInput" type="number" min="1000" step="1" placeholder="Minimum 1000" />
+
+                <p class="error" id="createError" role="alert"></p>
+                <button class="primary" type="submit">Create Account</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Account dashboard -->
+            <div id="accountPanel" hidden>
+                <div class="account-head">
+                <div>
+                    <p class="small muted">ACCOUNT HOLDER</p>
+                    <h2 id="holderName">—</h2>
+                </div>
+                <span class="badge">ACTIVE</span>
+                </div>
+
+                <div class="balance-box">
+                <p class="small muted">CURRENT BALANCE</p>
+                <p class="balance" id="balanceValue">₹0</p>
+                </div>
+
+                <div class="menu">
+                <p class="muted">Press button according to your operation</p>
+
+                <div class="menu-buttons">
+                    <button type="button" data-action="1"><b>1</b> Deposit</button>
+                    <button type="button" data-action="2"><b>2</b> Withdraw</button>
+                    <button type="button" data-action="3"><b>3</b> Display</button>
+                </div>
+
+                <div class="manual">
+                    <label for="optionInput" class="muted" style="margin: 0; font-weight: 500;">Or type option number</label>
+                    <input id="optionInput" type="number" placeholder="1 / 2 / 3" />
+                    <button type="button" class="secondary" id="optionBtn">Run</button>
+                </div>
+                </div>
+
+                <!-- Action panel: deposit / withdraw / display -->
+                <div id="actionPanel" class="action-panel" hidden>
+                <h3 id="actionTitle">—</h3>
+
+                <div id="amountForm">
+                    <label for="amountInput" id="amountLabel">Amount (₹)</label>
+                    <input id="amountInput" type="number" min="1" step="1" placeholder="Enter amount" />
+                    <p class="error" id="actionError" role="alert"></p>
+                    <div class="row">
+                    <button type="button" class="primary" id="actionSubmit">Confirm</button>
+                    <button type="button" class="secondary" id="actionCancel">Back</button>
+                    </div>
+                </div>
+
+                <div id="displayResult" hidden>
+                    <p class="display-line" id="displayText">Your balance is ₹0</p>
+                    <button type="button" class="secondary" id="displayBack">Back</button>
+                </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- RIGHT: Output console -->
+            <div class="card console-card">
+            <div class="console-head">
+                <div class="dots"><span></span><span></span><span></span></div>
+                <span>Program Output</span>
+                <button type="button" class="link-btn" id="clearLogBtn">Clear</button>
+            </div>
+            <div class="console" id="log" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
