@@ -22,5 +22,17 @@ class BankAccount():
     def Display(self):
         print(f"Your balance is {self.balance}")
 
+bank=BankAccount()
+print("Press button according to your operation")
+print("Press 1 for Deposit \nPress 2 for Withdraw and \nPress 3 for Display")
+btn=int(input())
 
-
+match btn:
+    case 1:
+        bank.Deposit()
+    case 2:
+        bank.Withdrawl()
+    case 3:
+        bank.Display()
+    case _:
+        print("Abe yar tu thoda se andha hai kya sahi button daba na")
